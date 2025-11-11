@@ -1,0 +1,430 @@
+Hi, so you're a developer.
+Well, you think you're a developer.
+Nice.
+Building apps is pretty cool, except when it's not.
+Let's say you're building a web app.
+The web app works perfectly.
+Hey, it's not working.
+What?
+Yeah, it's not working.
+But it works on my machine.
+This has happened since the beginning of technology.
+Let me show you.
+Hey, it's not working.
+It works on my machine.
+Now, this has happened or will happen to every programmer.
+We call this developer law.
+Any code that works perfectly on your machine
+will inevitably fail on everyone else's.
+I made that up, by the way.
+But what if I told you there's a way to prevent this?
+This is Docker.
+Docker?
+I hardly know her.
+So what's Docker?
+Well, it's the sponsor of today's video.
+Oh, no wonder.
+Docker is the number one most used developer tool
+based off a stack of our flow service
+that helps you develop, ship, and run applications
+within lightweight containers.
+What?
+OK, so Docker is actually pretty simple
+and something you should know.
+Sloth, why should I know Docker?
+You should know Docker because a lot of tech companies
+use it because it makes development and deployment easier.
+Yeah, that makes sense.
+Plus, it's a skill that's in a lot of job postings,
+which means learning Docker will make you money.
+Yeah, that makes sense.
+What makes Docker so good?
+Docker essentially allows us to package up our code.
+Imagine Docker like the Lunchable.
+The Lunchable has your trash code, dependencies
+like Node.js or Python, environment settings,
+and everything else needed to run your trash code.
+You can bring that Lunchable anywhere and give it to anyone.
+At school, at work, you can let your friend have it.
+I like my cheese drippy.
+No matter where or who uses it, it works.
+So basically, Docker makes it easier to run your code
+on any computer because it has everything you need
+to run the code.
+No need to install anything.
+Docker does it all for you.
+Yeah, that makes sense.
+Now, how does Docker do that?
+Docker does this with two important concepts
+that you have to know.
+Images and containers.
+Everything revolves around these two concepts.
+So don't forget them.
+You can think of images as the recipe.
+It contains all the ingredients and instructions.
+This means a Docker image contains
+the technology we need, runtime,
+and any system tools we need to run the specific code.
+Now we need something to actually run the code,
+which is where containers come in.
+A container is like the actual meal.
+It's what gets made from the recipe.
+Now, the cool part about containers is with one image,
+we can create multiple container instances.
+What?
+Now, what does this mean?
+It means as long as you have the Docker image,
+you can create a container and run the code.
+You want proof?
+Here's me running a Docker image that contains Doom.
+Yeah, the entire game of Doom.
+To be fair, you can run Doom on almost anything,
+but this is what makes Docker amazing.
+It allows us to simplify the process of sharing code.
+You no longer have to do a tedious process
+like installing all these tools
+and making these configurations to run some code.
+All you need to do is run one Docker command
+and it does the rest for you.
+Yeah, that makes sense.
+I simplified this explanation a lot
+because a lot of you have a shorter attention span
+than a goldfish.
+So if you're a nerd and you actually want to learn
+more about Docker, I'm gonna have links
+in the description if you want to do your own research.
+Or you can check out my free newsletter
+called Slothbytes, where I give you free
+programming information every week
+to make you a better programmer.
+And did I mention it's
+now that you understand why Docker is important
+and how it works, kinda,
+let me show you how to actually use it.
+Step one, download Docker.
+Obviously, go to Docker.com
+or click the link in the description
+and download Docker desktop.
+It'll download Docker for you
+and it comes with a nice little gooey
+to manage your images and containers.
+But if you're feeling like a grownup,
+it also comes with the Docker CLI
+so you can do everything in the terminal.
+Step two, check if you have Docker.
+Open up your terminal and type Docker-Version.
+If you see this, you have Docker installed.
+If you don't, then good luck little bro.
+Figure it out.
+Set up Docker on your IDE of choice.
+I'm doing VS code because I hate myself.
+Make sure to download the Docker extension on your IDE
+because it'll have language support
+and other goodies that'll make your life so much easier.
+Step four, the Docker file.
+This is pretty important.
+Now what's a Docker file?
+Remember our recipe analogy?
+This is literally where we write our recipe.
+Let's write one together.
+Here we have a simple node server.
+Yeah, you heard me.
+Node.
+Job description.
+First, we're gonna create the Docker file
+and inside this file,
+we're gonna write the steps and instructions
+to run the server.
+Now in order to write the steps,
+you need to know the steps
+so you need to understand how to run the server.
+But since we're using JavaScript, it's pretty easy.
+First, you get your code,
+then you go into the file or directory,
+download your dependencies,
+and then you run the server with the npm start command.
+Bada bing, bada boom, easy peep.
+Now that you understand how to run the server,
+all we have to do is write all that in our Docker file.
+What?
+So at the top of your Docker file,
+you're going to write from.
+And if you downloaded that Docker extension,
+I told you to get, like the good boy you are.
+If you hover over it,
+you're gonna get some nice documentation.
+Every Docker file starts with this command.
+Now we have to select a base image.
+And a base image is basically just our starting point.
+We can use the officially supported Node.js base image
+that comes with everything we need.
+So in our Docker file,
+we're gonna write from node colon 22.
+All we have to do now is write the instructions
+to start the server.
+So underneath the from command,
+you're gonna type workdir slash app.
+Workdir stands for working directory.
+And this is basically us telling Docker,
+hey, start at this point.
+This is where our code's gonna be.
+The next step is a very important step.
+So you better listen to this step.
+Usually in a Node project,
+we get our code and then download our dependency.
+We could do that in Docker, but that's not the best way.
+Instead, what we'll actually do
+is we're gonna download our dependencies first
+and then get our code.
+So we're gonna write these commands.
+This first command copies our package files.
+And the second command, well, it should be pretty obvious.
+It installs our dependencies.
+Now, why are we doing this?
+Unlike you and me, Docker is actually pretty smart.
+It has this thing called layer caching.
+You can basically imagine every step that we write
+as a layer and Docker looks at every layer individually.
+So for layer caching, it goes like this.
+Layer change, do it again.
+Layer did not change, use cache.
+That's it.
+The way we do this for our dependencies
+is every time we change our code,
+it's not gonna download the dependencies again.
+It's just gonna use the cache.
+So it basically skips this step,
+which makes our builds way faster.
+Our next step now is to copy the code into the image.
+We do that with this command.
+Wow.
+Now this command copies everything,
+all our files and our folders into the Docker image.
+But this is a problem.
+Since we're copying everything,
+that also means we're copying our Node modules.
+That's not good because this file is big,
+but not as big as your mom.
+We need a way to ignore that file.
+We can do that with a Docker ignore file.
+And inside that file,
+we're gonna add the Node modules folder
+and any other files you don't want in there.
+Onto the next step.
+In our code, we have this port environment variable.
+We need to add this into our Docker file.
+We can do that with the ENV command.
+Now, since this environment variable is a port,
+we're also gonna need this command.
+This basically tells Docker,
+hey, we're gonna need this port.
+Now it's time for the last step, running the server.
+We do that with this command.
+Whoa, whoa, whoa, why'd you do it like that?
+And why didn't you just use runMPM start
+like you did for install?
+Good question, actually.
+The reason is because the run keyword
+happens when we're building the image
+while the CMD keyword is what Docker uses
+to actually start the container.
+If we use the run keyword for this step,
+the container would never start.
+Anyways, enough yapp.
+Our Docker file is complete.
+Step five, building the image.
+We're gonna have to be grownups here and use our terminal.
+To build your image, we use the Docker build command.
+So inside your terminal,
+you're gonna type Docker build-t.
+T stands for tag and it basically means
+give your image a name tag, understand?
+So give your Docker image a name.
+You can name it whatever you want.
+The last thing we're gonna add
+is the path to our Docker file,
+which in our case is the current working directory.
+So all we have to do is type a period.
+Run this command and you're gonna see Docker running
+all the steps we wrote in our Docker file.
+Step six, running the container.
+We can do that with the Docker run command.
+Make sure you write the name you gave your image.
+Hey, what's that dash P?
+This dash P is for port forwarding.
+You can do your own research for that,
+but for now think of it as a bridge
+between our computer and our container.
+The number on the left is the port for our computer
+and the number on the right is the port for the container.
+If you don't add this part, it's not gonna work.
+Go ahead, try it.
+I dare you, run the command
+and you're gonna see that your node server
+is now running.
+Congratulations, buddy.
+You know the basics of Docker.
+I'm proud of you.
+Step seven, debugging.
+Even though Docker makes it easier for us to share code,
+it doesn't stop us from building our containers wrong
+or from writing trash code.
+Luckily, debugging and checking any logs
+is pretty easy with Docker desktop.
+So open up Docker desktop
+and look at the container that's running.
+It should have a little green dot.
+Click the container and you can view any logs,
+you can execute any terminal commands
+and you can see how the container's doing.
+Pretty simple.
+Now, if you think you're too good for a GUI,
+you can also do this in the terminal
+with the Docker exec command.
+Step eight, Docker Scout.
+Now, if you notice, when you ran the Docker run command,
+Docker gave you a recommendation to run this command.
+Docker Scout, quick view.
+Now, what's Docker Scout?
+It's a tool created by Docker
+that looks inside your Docker image
+and it generates a detailed report
+of all the packages that's inside your image
+and it's looking for any vulnerabilities
+inside those packages.
+If it detects any vulnerabilities,
+it'll give you suggestions on how to handle them.
+Using Docker Scout is pretty simple.
+You can do it with the terminal
+or with Docker desktop.
+I personally recommend Docker desktop.
+It's really easy.
+Let me show you how to use it.
+All you have to do is go to your images,
+click on the image that's running.
+And once you're there,
+you're gonna see this vulnerabilities tab
+with a button that says start analysis,
+click the button and you're done.
+It's that simple.
+Step number nine, Docker compose and Docker volumes.
+Let's be honest here.
+This node example was really simple.
+Nowadays, babies in the womb can do this example.
+What if we wanted to add a database?
+What if we wanted to add a front end?
+How do we add that with Docker?
+Now, you could combine all of them
+into one giant container,
+but I don't recommend that.
+A lot of people don't recommend that.
+Please don't do that.
+It's pretty stupid.
+Now, the way people usually do this
+is they separate each of these services
+and put them in their own containers.
+And this is called a multi-container application.
+What an obvious name, right?
+But this creates a brand new problem.
+Now that you have multiple containers,
+you have to run those containers separately
+and you have to find a way to connect them all together
+and manage them.
+This is a lot of work
+and a lot of areas could go wrong
+trying to manage these containers.
+Lucky for us, a lot of programmers are lazy,
+just like me, which is why we have this tool
+called Docker compose.
+Docker compose is pretty easy to understand.
+It basically tells all your containers
+how to work together to create the full application.
+Let me show you a quick example on how to use it.
+Let's pretend we added a database to our node server.
+So the first thing we're gonna do
+is create a compose.yaml file.
+And inside that file,
+we're gonna create an object called services.
+And inside that service object,
+we're gonna be writing down keys
+that represent the containers we wanna run.
+So in our case, our backend and our database.
+Since our backend is using a Docker file we created,
+we're gonna use the build key
+and the value is gonna be the location of our Docker file,
+which in our case is the current working directory.
+So it's gonna be a period.
+And remember, our backend needs port forwarding.
+So we're gonna add that in our configuration too.
+And now moving on to our brand new database container.
+What we're gonna put inside of this one is the image key
+because we're not using a Docker file for this database.
+Instead, what we're gonna do
+is use a base image of the database we want to use,
+which for this example, I'll go with Postgres.
+Now our database also has some environment variables
+we have to add.
+So we can do that with the environment key.
+And underneath that, we just add all the information.
+Okay, we're almost done.
+I swear, I pinky promise.
+We just need to add one more thing and that's a volume.
+Whenever we close our containers,
+we lose all the state and data.
+And our containers right now don't share data
+between each other.
+So we need to add a volume.
+What is that?
+All right, a volume is basically just a folder
+on our computer that Docker can access
+to save any data from our containers
+and to share that data with other containers.
+And it's pretty easy to create.
+Inside your Docker compose file,
+you're gonna copy down this stuff.
+And this line right here says,
+Hey Docker, create a volume called Postgres data.
+And the other one tells Docker,
+Hey, we have this volume here.
+This is how you connect to it.
+Our Docker compose file is now complete.
+All we have to do now is run this command in our terminal.
+Docker compose up and Docker will find this configuration file
+and run all the containers together.
+And if you want to shut down your containers,
+then run this command Docker compose down.
+And that's all you need to know about Docker compose
+because I'm too lazy to teach you anything.
+Step 10, Docker build cloud.
+If you've noticed building our containers
+takes a bit of time even for the simple node server.
+Now imagine how long these containers take
+for a complex application.
+Apparently based on this 2022 survey from Incredibild,
+the average developer loses an hour
+just waiting on their Docker build.
+Docker realized this problem
+and recently created something to help reduce build times.
+They created Docker build cloud.
+And the main difference is it builds your containers
+using the cloud.
+Yeah, it's in the name.
+Now when Docker's words using the cloud allows your builds
+to be up to 39 times faster.
+Plus, if you're working with the team,
+you can share the same cache with them.
+So one person can build the image
+and now everybody can use that same cache
+which speeds everything up for everybody.
+So if you have a more complex project
+or have a Docker project that takes forever to build,
+you should probably check out Docker build cloud.
+I'm not gonna show you how to do it
+because I don't have a complex project.
+Ah, stuck you, I'll leave you wait.
+Okay, so I'm not gonna lie to you all.
+I kind of wasted your time.
+You could have just done Docker and it in your terminal
+and Docker would have created everything for you.
+So thanks for letting me waste your time.
+Bye.
