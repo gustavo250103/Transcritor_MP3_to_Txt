@@ -1,0 +1,16 @@
+@'
+__pycache__/
+*.pyc
+.venv/
+venv/
+transcricao*.txt
+*.log
+*.mp3
+*.wav
+*.mp4
+ffmpeg/
+!ffmpeg/
+ffmpeg/bin/
+ffmpeg/**/bin/
+.cache/
+'@ | Out-File -Encoding UTF8 .gitignore
